@@ -11,8 +11,10 @@
       .replace(/"/g, "&quot;");
 
   const BASES = [
-    "https://cdn.jsdelivr.net/gh/may-do-nhip-tim-mc/nosleep@main/sfx/",
-    "https://cdn.jsdelivr.net/gh/may-do-nhip-tim-mc/nosleep@main/"
+    "https://cdn.jsdelivr.net/gh/may-do-nhip-tim-mc/chris@main/sfx/",
+    "https://cdn.jsdelivr.net/gh/may-do-nhip-tim-mc/chris@main/",
+    "https://raw.githubusercontent.com/may-do-nhip-tim-mc/chris/main/sfx/",
+    "https://raw.githubusercontent.com/may-do-nhip-tim-mc/chris/main/"
   ];
 
   const IMG_FILES = [
@@ -157,17 +159,17 @@
 
   function preprobeAudio() {
     if (!believes || audioCandidates.length < 2 || typeof fetch !== "function") return;
-    fetch(audioCandidates[0], { method: "HEAD" })
-      .then((res) => {
-        if (res && res.ok) {
-          resolvedAudioUrl = audioCandidates[0];
-        } else {
-          resolvedAudioUrl = audioCandidates[1];
-        }
-      })
-      .catch(() => {
-        resolvedAudioUrl = audioCandidates[1];
-      });
+    (async () => {
+      for (const u of audioCandidates) {
+        try {
+          const res = await fetch(u, { method: "HEAD" });
+          if (res && res.ok) {
+            resolvedAudioUrl = u;
+            return;
+          }
+        } catch (_) {}
+      }
+    })();
   }
   preprobeAudio();
 
